@@ -7,7 +7,7 @@ try{
     if(!in_array($type,['thumb','original'],true))throw new RuntimeException('Invalid file type');
     $st=pdo()->prepare('SELECT * FROM photos WHERE id=? AND deleted_at IS NULL');$st->execute([$id]);$row=$st->fetch();
     if(!$row){http_response_code(404);exit('Photo not found');}
-    $thumb=$type==='thumb';$path=photo_path($row,$thumb);
+    $thumb=$type==='thumb';$path=photo_read_path($row,$thumb);
     if(!is_file($path)){http_response_code(404);exit('File missing');}
     header('Content-Type: '.($thumb?'image/jpeg':$row['mime']));
     header('Content-Disposition: '.((($_GET['download']??'')==='1')?'attachment':'inline').'; filename="'.($thumb?'thumb.jpg':'photo.'.mime_extension($row['mime'])).'"');

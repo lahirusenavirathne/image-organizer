@@ -24,7 +24,7 @@ try {
     $manifest=fopen('php://temp','w+');fputcsv($manifest,['Download filename','Original name','Photo ID','Photographer','Copyright','License','Source folder','Source URL']);
     try {
         foreach($photos as $index=>$photo){
-            $path=photo_path($photo);if(!is_file($path))throw new RuntimeException('A photo file is unavailable');
+            $path=photo_read_path($photo);if(!is_file($path))throw new RuntimeException('A photo file is unavailable');
             $ext=mime_extension($photo['mime']);
             // Prefix avoids collisions between two files with the same original name.
             $stem=safe_basename(pathinfo($photo['original_name'],PATHINFO_FILENAME));

@@ -5,5 +5,10 @@ return [
     'db_name' => 'database_name',
     'db_user' => 'database_user',
     'db_pass' => 'database_password',
+    'google_drive' => [
+        'client_id' => '',
+        'client_secret' => '',
+        'redirect_uri' => 'https://photos.guialankatours.com/google-drive.php',
+    ],
     'openai_api_key' => '', // Optional: set manually on the server, never in browser JavaScript.
 ];

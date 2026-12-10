@@ -36,3 +36,6 @@ auth_clear_failures($db,'admin@example.com');
 check(!auth_limited($db,'admin@example.com'),'Successful sign-in can clear a lock');
 $db->exec('DROP TABLE auth_tokens');$db->exec('DROP TABLE auth_attempts');$db->exec('DROP TABLE users');
 echo "MySQL authentication migration and token tests passed.\n";
+
+require_once __DIR__.'/google_drive_storage_mysql.php';
+test_google_storage($db);
