@@ -23,7 +23,7 @@ try {
     if($width===false||$height===false)throw new InvalidArgumentException('Invalid export dimensions');
     if($action==='save_copy')editor_copy_filename($_POST['copy_name']??null,$format);
     $quality=$preview?85:editor_quality($_POST['quality']??86);
-    $original=open_image(photo_path($photo),$photo['mime']);
+    $original=open_image(photo_read_path($photo),$photo['mime']);
     if($action==='preview_before'){
         // Compare the same geometry, but remove tonal/color adjustments.
         // An aligned overlay is meaningful even if the image was cropped/rotated.

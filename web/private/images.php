@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/bootstrap.php';
+require_once __DIR__.'/google_storage.php';
 
 function gd_supported(): bool { return extension_loaded('gd') && function_exists('imagecreatetruecolor'); }
 function check_gd(): void { if (!gd_supported()) throw new RuntimeException('PHP GD image extension is required. Enable GD in DreamHost PHP settings.'); }
@@ -122,7 +123,7 @@ function ingest_image(string $temp, string $name, string $source, bool $is_uploa
 }
 function make_export(array $photo,int $w,int $h,string $format): array {
     check_gd();
-    $mime=$photo['mime'];$src=photo_path($photo);
+    $mime=$photo['mime'];$src=photo_read_path($photo);
     $img=open_image($src,$mime);$sw=imagesx($img);$sh=imagesy($img);
     if($w===0 && $h===0) throw new RuntimeException('Specify at least one dimension');
     if($w===0)$w=max(1,(int)round($sw*$h/$sh));

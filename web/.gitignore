@@ -23,3 +23,7 @@ private/api-v1-migrate.lock
 private/editor-v1-ready
 private/editor-v1-ready.tmp
 private/editor-v1-migrate.lock
+
+private/google-drive.json
+private/.google-drive-*
+private/google-drive-*.lock

@@ -1,8 +1,9 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/auth.php';
+require_once __DIR__.'/google_storage.php';
 
-/** Google Drive-style photo organization. Physical originals stay under private/originals. */
+/** Google Drive-style photo organization. Logical folders are independent of original-photo storage. */
 const DRIVE_MAX_BULK = 50;
 const DRIVE_MAX_COPY = 12;
 const DRIVE_MAX_PURGE = 25;
@@ -146,7 +147,7 @@ function drive_bulk_move(PDO $db,array $ids,?int $destination): int {
 function drive_copy_photo(PDO $db,array $photo,?int $folder): int {
     $stored=bin2hex(random_bytes(20)).'.'.mime_extension($photo['mime']);
     $new=$photo;$new['stored_name']=$stored;
-    if(!copy(photo_path($photo),photo_path($new)))throw new RuntimeException('Could not copy original file');
+    if(!copy(photo_read_path($photo),photo_path($new)))throw new RuntimeException('Could not copy original file');
     if(!copy(photo_path($photo,true),photo_path($new,true))){@unlink(photo_path($new));throw new RuntimeException('Could not copy thumbnail');}
     try {
         $fields=['stored_name','original_name','sha256','dhash','color_sig','mime','file_size','width','height',

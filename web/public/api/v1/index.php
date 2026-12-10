@@ -223,7 +223,7 @@ try {
         $variant=(string)($_GET['variant']??'thumb');
         if(!in_array($variant,['thumb','original'],true))throw new ApiBadRequest('Invalid file variant');
         $photo=drive_photo($db,$id);
-        $path=photo_path($photo,$variant==='thumb');
+        $path=photo_read_path($photo,$variant==='thumb');
         if(!is_file($path))api_fail(404,'not_found','File is unavailable');
         // Binary is returned only after successful Bearer auth. Never redirect to a public disk path.
         header('Content-Type: '.($variant==='thumb'?'image/jpeg':$photo['mime']));

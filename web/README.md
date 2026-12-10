@@ -233,3 +233,7 @@ The responsive Grid/Flexbox page structure, intrinsic image aspect ratios, nativ
 - `validate-input-after-interaction` — https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/modern-web-guidance/guides/forms/validate-input-after-interaction.md
 
 No network assets or third-party JavaScript are loaded by the web application.
+
+## Store originals in Google Drive
+
+Administrators can connect a Google account and offload verified originals with a scheduled worker. See [Google Drive storage setup](GOOGLE_DRIVE_STORAGE.md).
