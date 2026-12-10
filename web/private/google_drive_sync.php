@@ -14,8 +14,11 @@ function google_trash_object(string $id): void {
 
 // The CLI holds an exclusive worker lock. Photo rows appear here only after the
 // upload, copy or desktop-sync transaction commits. The mapping survives purge.
-function google_sync(PDO $db, array $connection, callable $reserve = 'google_reserve_id',
-    callable $upload = 'google_upload', callable $trash = 'google_trash_object'): array {
+function google_sync(PDO $db, array $connection, ?callable $reserve = null,
+    ?callable $upload = null, ?callable $trash = null): array {
+    $reserve ??= 'google_reserve_id';
+    $upload ??= 'google_upload';
+    $trash ??= 'google_trash_object';
     $enqueue = $db->prepare('INSERT INTO google_drive_objects (stored_name)
         SELECT p.stored_name FROM photos p LEFT JOIN google_drive_objects g ON g.stored_name=p.stored_name
         WHERE p.id>=? AND p.deleted_at IS NULL AND g.stored_name IS NULL ORDER BY p.id LIMIT 20');
